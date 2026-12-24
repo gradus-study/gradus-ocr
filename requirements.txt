@@ -1,0 +1,15 @@
+# Runtime dependencies of the local side (plan, run, the rescan CLI) and of the HTTP service. What the GPU and web
+# images install is pinned separately in ocr_serving/config.py (IMAGE_PIP_PINS, WEB_PIP_PINS).
+pymupdf==2.1
+# imported lazily, only for `run --go`, `cleanup --go` and deployment
+modal==1.6.3
+# not imported here; pinned to the version the GPU image installs
+defusedxml==0.7.1
+# not imported here; pinned because pymupdf pulls them in
+PyYAML==6.0.3
+packaging==26.3
+# ocr_serving/rescan/glyphremap; without it the glyph remap is skipped
+fonttools==4.55.3
+# HTTP job service
+fastapi==0.165.0
+python-multipart==0.0.34
