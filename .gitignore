@@ -1,0 +1,14 @@
+outputs/
+.env
+.env.*
+*.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.pem
+*.key
+.modal*
+modal.toml
+auth.json
+.pytest_cache/
