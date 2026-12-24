@@ -1,0 +1,7 @@
+# Dependencies for CI (.github/workflows/ci.yml): offline pytest, no Modal calls, no GPU.
+-r requirements.txt
+pytest==9.2.0
+Pillow==13.0.0
+markdown-it-py==4.2.0
+jsonschema==4.26.0
+httpx==0.29.0
