@@ -1,0 +1,8 @@
+# Who must approve a pull request. The last matching line wins.
+# Rules: https://github.com/gradus-study/gradus/blob/main/docs/rules/working-together.md
+* @gradus-study/maintainers
+
+# The licence is the project owner's decision, and so is this file.
+/LICENSE @h3-saki
+/THIRD_PARTY.md @h3-saki
+/.github/CODEOWNERS @h3-saki
