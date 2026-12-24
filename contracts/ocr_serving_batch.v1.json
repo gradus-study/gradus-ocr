@@ -1,0 +1,418 @@
+{
+  "$defs": {
+    "audit": {
+      "additionalProperties": true,
+      "properties": {
+        "repair_method": {
+          "type": "string"
+        },
+        "replaced_text_sha256": {
+          "type": "string"
+        },
+        "retries": {
+          "type": "integer"
+        },
+        "sampling": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "book": {
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "ocr_pages": {
+          "$ref": "#/$defs/ocr_pages"
+        },
+        "page_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "vendor_raw": {
+          "items": {
+            "$ref": "#/$defs/vendor_raw"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "sha256",
+        "page_count",
+        "ocr_pages",
+        "vendor_raw",
+        "status"
+      ],
+      "type": "object"
+    },
+    "element": {
+      "additionalProperties": true,
+      "properties": {
+        "bbox": {
+          "description": "norm1000 [x0, y0, x1, y1]; x0 <= x1 and y0 <= y1 are checked by the validator.",
+          "items": {
+            "maximum": 1000,
+            "minimum": 0,
+            "type": "number"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        },
+        "category": {
+          "enum": [
+            "abstract",
+            "algorithm",
+            "aside_text",
+            "chart",
+            "code",
+            "content",
+            "display_formula",
+            "doc_title",
+            "figure_title",
+            "footer",
+            "footer_image",
+            "footnote",
+            "formula_number",
+            "header",
+            "header_image",
+            "image",
+            "inline_formula",
+            "number",
+            "paragraph_title",
+            "reference",
+            "reference_content",
+            "seal",
+            "table",
+            "table_title",
+            "text",
+            "vertical_text",
+            "vision_footnote"
+          ]
+        },
+        "content": {
+          "description": "May be empty only for visual categories.",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "ocr",
+            "text_layer"
+          ]
+        },
+        "structure_issue": {
+          "type": "string"
+        }
+      },
+      "propertyNames": {
+        "not": {
+          "enum": [
+            "block_bbox",
+            "block_content",
+            "block_id",
+            "block_label",
+            "block_order",
+            "block_polygon_points",
+            "code_body",
+            "img_path",
+            "list_items",
+            "page_idx",
+            "table_body",
+            "text_level",
+            "type"
+          ]
+        }
+      },
+      "required": [
+        "category"
+      ],
+      "type": "object"
+    },
+    "failure": {
+      "additionalProperties": true,
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "stage": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sha256",
+        "stage",
+        "error"
+      ],
+      "type": "object"
+    },
+    "ocr_pages": {
+      "additionalProperties": true,
+      "properties": {
+        "engine": {
+          "const": "ovisocr"
+        },
+        "engine_version": {
+          "description": "Read by gradus when present.",
+          "type": "string"
+        },
+        "pages": {
+          "items": {
+            "$ref": "#/$defs/page"
+          },
+          "type": "array"
+        },
+        "schema": {
+          "const": "ocr_pages"
+        },
+        "version": {
+          "const": 2
+        }
+      },
+      "required": [
+        "schema",
+        "version",
+        "engine",
+        "pages"
+      ],
+      "type": "object"
+    },
+    "page": {
+      "additionalProperties": true,
+      "properties": {
+        "audit": {
+          "$ref": "#/$defs/audit"
+        },
+        "bbox_space": {
+          "const": "norm1000"
+        },
+        "elements": {
+          "items": {
+            "$ref": "#/$defs/element"
+          },
+          "type": "array"
+        },
+        "engine": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "image_height": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "image_width": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "page_index": {
+          "description": "0-based, unique within the document.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "source": {
+          "enum": [
+            "ocr",
+            "text_layer"
+          ]
+        },
+        "vendor_raw": {
+          "pattern": "^raw/vendor/p([0-9]{4,})\\.([a-z0-9][a-z0-9.\\-]*)\\.json$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "page_index",
+        "elements"
+      ],
+      "type": "object"
+    },
+    "status": {
+      "additionalProperties": true,
+      "properties": {
+        "failed_page_indexes": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "failed_pages": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "gpu_s": {
+          "type": "number"
+        },
+        "manual_pages": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ok_pages": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pages": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "repaired_page_indexes": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "repaired_pages": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rerun_page_indexes": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "rerun_pages": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "retries_total": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "timings_s": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "pages",
+        "ok_pages",
+        "repaired_pages",
+        "rerun_pages",
+        "failed_pages",
+        "manual_pages",
+        "retries_total",
+        "failed_page_indexes"
+      ],
+      "type": "object"
+    },
+    "vendor_raw": {
+      "additionalProperties": false,
+      "properties": {
+        "page_index": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "properties": {
+            "engine": {
+              "const": "ovisocr3"
+            }
+          },
+          "required": [
+            "engine"
+          ],
+          "type": "object"
+        },
+        "relpath": {
+          "pattern": "^raw/vendor/p([0-9]{4,})\\.([a-z0-9][a-z0-9.\\-]*)\\.json$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "page_index",
+        "relpath",
+        "payload"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "description": "Result of one gradus-ocr batch call. Every requested book appears exactly once in books or failures (checked by validate_batch_result, as are the pinned gpu / dt_commit and the page counters).",
+  "properties": {
+    "books": {
+      "items": {
+        "$ref": "#/$defs/book"
+      },
+      "type": "array"
+    },
+    "dt_code_fingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "dt_commit": {
+      "description": "Pinned by the validator (config.DT_COMMIT).",
+      "pattern": "^[0-9a-f]{40}$",
+      "type": "string"
+    },
+    "failures": {
+      "items": {
+        "$ref": "#/$defs/failure"
+      },
+      "type": "array"
+    },
+    "gpu": {
+      "description": "Pinned by the validator (config.GPU_TYPE).",
+      "type": "string"
+    },
+    "schema": {
+      "const": "ocr_serving_batch"
+    },
+    "timing": {
+      "additionalProperties": true,
+      "properties": {
+        "cold_start": {
+          "type": "boolean"
+        },
+        "container_s": {
+          "type": "number"
+        },
+        "gpu_s": {
+          "type": "number"
+        },
+        "init_s": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "version": {
+      "const": 1
+    }
+  },
+  "required": [
+    "schema",
+    "version",
+    "gpu",
+    "dt_commit",
+    "dt_code_fingerprint",
+    "books",
+    "failures"
+  ],
+  "title": "ocr_serving_batch v1",
+  "type": "object"
+}

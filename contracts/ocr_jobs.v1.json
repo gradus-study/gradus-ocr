@@ -1,0 +1,303 @@
+{
+  "$defs": {
+    "book_status": {
+      "additionalProperties": true,
+      "properties": {
+        "failed_page_indexes": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "pending",
+            "done",
+            "failed"
+          ]
+        }
+      },
+      "required": [
+        "sha256",
+        "state"
+      ],
+      "type": "object"
+    },
+    "book_summary": {
+      "additionalProperties": false,
+      "properties": {
+        "page_count": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sha256",
+        "page_count"
+      ],
+      "type": "object"
+    },
+    "budget": {
+      "additionalProperties": true,
+      "properties": {
+        "period": {
+          "enum": [
+            "monthly",
+            "total"
+          ]
+        },
+        "period_start": {
+          "format": "date",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "remaining_usd": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "reserved_usd": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "spent_usd": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "total_usd": {
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "period",
+        "period_start",
+        "total_usd",
+        "spent_usd",
+        "reserved_usd",
+        "remaining_usd"
+      ],
+      "type": "object"
+    },
+    "create_job_response": {
+      "additionalProperties": false,
+      "properties": {
+        "books": {
+          "items": {
+            "$ref": "#/$defs/book_summary"
+          },
+          "type": "array"
+        },
+        "estimate_usd": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "job_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "worst_case_usd": {
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "job_id",
+        "estimate_usd",
+        "worst_case_usd",
+        "books"
+      ],
+      "type": "object"
+    },
+    "error_detail": {
+      "additionalProperties": true,
+      "properties": {
+        "code": {
+          "enum": [
+            "unauthorized",
+            "bad_request",
+            "payload_too_large",
+            "cost_refused",
+            "budget_exhausted",
+            "not_found",
+            "idempotency_conflict",
+            "conflict",
+            "busy",
+            "rate_limited",
+            "internal"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "retryable"
+      ],
+      "type": "object"
+    },
+    "error_response": {
+      "additionalProperties": true,
+      "properties": {
+        "error": {
+          "$ref": "#/$defs/error_detail"
+        },
+        "estimate_usd": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "worst_case_usd": {
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "type": "object"
+    },
+    "failure": {
+      "additionalProperties": true,
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "stage": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sha256",
+        "stage",
+        "error"
+      ],
+      "type": "object"
+    },
+    "job_status": {
+      "additionalProperties": true,
+      "properties": {
+        "actual_usd": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "books": {
+          "items": {
+            "$ref": "#/$defs/book_status"
+          },
+          "type": "array"
+        },
+        "cancel_requested_at": {
+          "format": "date-time",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "code": {
+          "type": "string"
+        },
+        "cold_start": {
+          "type": "boolean"
+        },
+        "created_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "estimate_usd": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "failures": {
+          "items": {
+            "$ref": "#/$defs/failure"
+          },
+          "type": "array"
+        },
+        "gpu_s": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "job_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "needs_manual_reconcile": {
+          "type": "boolean"
+        },
+        "over_cap": {
+          "type": "boolean"
+        },
+        "state": {
+          "enum": [
+            "creating",
+            "queued",
+            "running",
+            "cancelling",
+            "succeeded",
+            "partial",
+            "failed",
+            "cancelled",
+            "timeout"
+          ]
+        },
+        "stop_unconfirmed": {
+          "type": "boolean"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "job_id",
+        "state",
+        "books",
+        "failures",
+        "estimate_usd",
+        "actual_usd",
+        "gpu_s",
+        "cold_start",
+        "over_cap",
+        "created_at",
+        "updated_at"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "HTTP OCR job API payloads: POST /v1/jobs (202), GET /v1/jobs/{job_id}, GET /v1/budget, and errors.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/create_job_response"
+    },
+    {
+      "$ref": "#/$defs/job_status"
+    },
+    {
+      "$ref": "#/$defs/budget"
+    },
+    {
+      "$ref": "#/$defs/error_response"
+    }
+  ],
+  "title": "ocr_jobs v1"
+}

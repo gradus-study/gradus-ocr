@@ -1,0 +1,90 @@
+{
+  "engine": "ovisocr",
+  "engine_version": "synth-1",
+  "pages": [
+    {
+      "audit": {
+        "repair_method": "none",
+        "retries": 0,
+        "sampling": {}
+      },
+      "bbox_space": "norm1000",
+      "elements": [
+        {
+          "bbox": [
+            100.0,
+            80.0,
+            900.0,
+            140.0
+          ],
+          "category": "doc_title",
+          "content": "SYNTH Title"
+        },
+        {
+          "bbox": [
+            100.0,
+            160.0,
+            900.0,
+            300.0
+          ],
+          "category": "text",
+          "content": "SYNTH paragraph."
+        },
+        {
+          "bbox": [
+            300.0,
+            320.0,
+            700.0,
+            380.0
+          ],
+          "category": "display_formula",
+          "content": "$$x^{2}$$"
+        }
+      ],
+      "engine": "ovisocr3",
+      "image_height": 1754,
+      "image_width": 1240,
+      "page_index": 0,
+      "source": "ocr",
+      "vendor_raw": "raw/vendor/p0000.ovisocr3.json"
+    },
+    {
+      "audit": {
+        "repair_method": "none",
+        "retries": 0,
+        "sampling": {}
+      },
+      "bbox_space": "norm1000",
+      "elements": [
+        {
+          "bbox": [
+            150.0,
+            100.0,
+            850.0,
+            600.0
+          ],
+          "category": "image",
+          "content": ""
+        },
+        {
+          "bbox": [
+            150.0,
+            610.0,
+            850.0,
+            660.0
+          ],
+          "category": "figure_title",
+          "content": "SYNTH Figure 1"
+        }
+      ],
+      "engine": "ovisocr3",
+      "image_height": 1754,
+      "image_width": 1240,
+      "page_index": 1,
+      "source": "ocr",
+      "vendor_raw": "raw/vendor/p0001.ovisocr3.json"
+    }
+  ],
+  "schema": "ocr_pages",
+  "version": 2
+}

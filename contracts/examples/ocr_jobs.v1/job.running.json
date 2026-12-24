@@ -1,0 +1,23 @@
+{
+  "actual_usd": 0.054,
+  "books": [
+    {
+      "failed_page_indexes": [],
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "state": "done"
+    },
+    {
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "state": "pending"
+    }
+  ],
+  "cold_start": true,
+  "created_at": "2026-11-28T00:00:00Z",
+  "estimate_usd": 0.171,
+  "failures": [],
+  "gpu_s": 85.5,
+  "job_id": "SYNTH-0123456789abcdef0123456789ab",
+  "over_cap": false,
+  "state": "running",
+  "updated_at": "2026-11-28T00:01:25Z"
+}

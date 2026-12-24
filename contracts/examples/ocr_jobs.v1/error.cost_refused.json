@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "cost_refused",
+    "message": "SYNTH estimated cost exceeds max_usd",
+    "retryable": true
+  },
+  "estimate_usd": 0.85,
+  "worst_case_usd": 1.89
+}

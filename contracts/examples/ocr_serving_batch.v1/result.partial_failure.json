@@ -1,0 +1,168 @@
+{
+  "books": [
+    {
+      "ocr_pages": {
+        "engine": "ovisocr",
+        "engine_version": "synth-1",
+        "pages": [
+          {
+            "audit": {
+              "repair_method": "none",
+              "retries": 0,
+              "sampling": {}
+            },
+            "bbox_space": "norm1000",
+            "elements": [
+              {
+                "bbox": [
+                  100.0,
+                  80.0,
+                  900.0,
+                  140.0
+                ],
+                "category": "doc_title",
+                "content": "SYNTH Title"
+              },
+              {
+                "bbox": [
+                  100.0,
+                  160.0,
+                  900.0,
+                  300.0
+                ],
+                "category": "text",
+                "content": "SYNTH paragraph."
+              },
+              {
+                "bbox": [
+                  300.0,
+                  320.0,
+                  700.0,
+                  380.0
+                ],
+                "category": "display_formula",
+                "content": "$$x^{2}$$"
+              }
+            ],
+            "engine": "ovisocr3",
+            "image_height": 1754,
+            "image_width": 1240,
+            "page_index": 0,
+            "source": "ocr",
+            "vendor_raw": "raw/vendor/p0000.ovisocr3.json"
+          },
+          {
+            "audit": {
+              "repair_method": "none",
+              "retries": 0,
+              "sampling": {}
+            },
+            "bbox_space": "norm1000",
+            "elements": [
+              {
+                "bbox": [
+                  150.0,
+                  100.0,
+                  850.0,
+                  600.0
+                ],
+                "category": "image",
+                "content": ""
+              },
+              {
+                "bbox": [
+                  150.0,
+                  610.0,
+                  850.0,
+                  660.0
+                ],
+                "category": "figure_title",
+                "content": "SYNTH Figure 1"
+              }
+            ],
+            "engine": "ovisocr3",
+            "image_height": 1754,
+            "image_width": 1240,
+            "page_index": 1,
+            "source": "ocr",
+            "vendor_raw": "raw/vendor/p0001.ovisocr3.json"
+          }
+        ],
+        "schema": "ocr_pages",
+        "version": 2
+      },
+      "page_count": 2,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": {
+        "failed_page_indexes": [],
+        "failed_pages": 0,
+        "gpu_s": 1.0,
+        "manual_pages": 0,
+        "ok_pages": 2,
+        "pages": 2,
+        "repaired_page_indexes": [],
+        "repaired_pages": 0,
+        "rerun_page_indexes": [],
+        "rerun_pages": 0,
+        "retries_total": 0,
+        "timings_s": {
+          "assemble": 0.1,
+          "ocr": 1.0,
+          "repair": 0.1,
+          "rerun": 0.0
+        },
+        "warnings": []
+      },
+      "vendor_raw": [
+        {
+          "page_index": 0,
+          "payload": {
+            "engine": "ovisocr3",
+            "meta": {
+              "model_id": "synth-model",
+              "rotation": 0,
+              "split": "none"
+            },
+            "raw": {
+              "status": "ok"
+            }
+          },
+          "relpath": "raw/vendor/p0000.ovisocr3.json"
+        },
+        {
+          "page_index": 1,
+          "payload": {
+            "engine": "ovisocr3",
+            "meta": {
+              "model_id": "synth-model",
+              "rotation": 0,
+              "split": "none"
+            },
+            "raw": {
+              "status": "ok"
+            }
+          },
+          "relpath": "raw/vendor/p0001.ovisocr3.json"
+        }
+      ]
+    }
+  ],
+  "dt_code_fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "dt_commit": "acd4e09e7c99f96f28739d7a4df64344063da6b0",
+  "failures": [
+    {
+      "error": "SYNTH: RuntimeError",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "stage": "convert"
+    }
+  ],
+  "gpu": "L40S",
+  "schema": "ocr_serving_batch",
+  "timing": {
+    "cold_start": true,
+    "container_s": 12.5,
+    "gpu_s": 12.5,
+    "init_s": 3.0
+  },
+  "version": 1
+}

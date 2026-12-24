@@ -1,0 +1,187 @@
+{
+  "$defs": {
+    "audit": {
+      "additionalProperties": true,
+      "properties": {
+        "repair_method": {
+          "type": "string"
+        },
+        "replaced_text_sha256": {
+          "type": "string"
+        },
+        "retries": {
+          "type": "integer"
+        },
+        "sampling": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "element": {
+      "additionalProperties": true,
+      "properties": {
+        "bbox": {
+          "description": "norm1000 [x0, y0, x1, y1]; x0 <= x1 and y0 <= y1 are checked by the validator.",
+          "items": {
+            "maximum": 1000,
+            "minimum": 0,
+            "type": "number"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        },
+        "category": {
+          "enum": [
+            "abstract",
+            "algorithm",
+            "aside_text",
+            "chart",
+            "code",
+            "content",
+            "display_formula",
+            "doc_title",
+            "figure_title",
+            "footer",
+            "footer_image",
+            "footnote",
+            "formula_number",
+            "header",
+            "header_image",
+            "image",
+            "inline_formula",
+            "number",
+            "paragraph_title",
+            "reference",
+            "reference_content",
+            "seal",
+            "table",
+            "table_title",
+            "text",
+            "vertical_text",
+            "vision_footnote"
+          ]
+        },
+        "content": {
+          "description": "May be empty only for visual categories.",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "ocr",
+            "text_layer"
+          ]
+        },
+        "structure_issue": {
+          "type": "string"
+        }
+      },
+      "propertyNames": {
+        "not": {
+          "enum": [
+            "block_bbox",
+            "block_content",
+            "block_id",
+            "block_label",
+            "block_order",
+            "block_polygon_points",
+            "code_body",
+            "img_path",
+            "list_items",
+            "page_idx",
+            "table_body",
+            "text_level",
+            "type"
+          ]
+        }
+      },
+      "required": [
+        "category"
+      ],
+      "type": "object"
+    },
+    "page": {
+      "additionalProperties": true,
+      "properties": {
+        "audit": {
+          "$ref": "#/$defs/audit"
+        },
+        "bbox_space": {
+          "const": "norm1000"
+        },
+        "elements": {
+          "items": {
+            "$ref": "#/$defs/element"
+          },
+          "type": "array"
+        },
+        "engine": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "image_height": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "image_width": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "page_index": {
+          "description": "0-based, unique within the document.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "source": {
+          "enum": [
+            "ocr",
+            "text_layer"
+          ]
+        },
+        "vendor_raw": {
+          "pattern": "^raw/vendor/p([0-9]{4,})\\.([a-z0-9][a-z0-9.\\-]*)\\.json$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "page_index",
+        "elements"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "description": "Page elements of one book; boxes are norm1000. ocr_serving writes engine 'ovisocr'.",
+  "properties": {
+    "engine": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "engine_version": {
+      "description": "Read by gradus when present.",
+      "type": "string"
+    },
+    "pages": {
+      "items": {
+        "$ref": "#/$defs/page"
+      },
+      "type": "array"
+    },
+    "schema": {
+      "const": "ocr_pages"
+    },
+    "version": {
+      "const": 2
+    }
+  },
+  "required": [
+    "schema",
+    "version",
+    "engine",
+    "pages"
+  ],
+  "title": "ocr_pages v2",
+  "type": "object"
+}

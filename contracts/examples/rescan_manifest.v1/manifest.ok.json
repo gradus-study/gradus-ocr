@@ -1,0 +1,80 @@
+{
+  "entries": [
+    {
+      "kind": "pdf_full_ocr",
+      "origin": "source_dir",
+      "page_count": 2,
+      "reason": "not in tlf_A/tlf_B",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_choice": "as_is",
+      "source_path": "books/synth-book-a.pdf",
+      "tlf": null,
+      "upload_refs": [
+        {
+          "file_id": "synth-id-1",
+          "filename": "synth-book-a.pdf",
+          "kb": "SYNTH-KB",
+          "origin": "source_dir",
+          "source_choice": "as_is",
+          "status": "LOCAL_PDF"
+        }
+      ]
+    },
+    {
+      "kind": "pdf_text_layer_first",
+      "origin": "source_dir",
+      "page_count": 1,
+      "reason": "SYNTH reason",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_choice": "as_is",
+      "source_path": "books/synth-book-b.pdf",
+      "tlf": "A",
+      "upload_refs": [
+        {
+          "file_id": "synth-id-1",
+          "filename": "synth-book-b.pdf",
+          "kb": "SYNTH-KB",
+          "origin": "source_dir",
+          "source_choice": "as_is",
+          "status": "LOCAL_PDF"
+        }
+      ]
+    },
+    {
+      "kind": "markdown",
+      "origin": "source_dir",
+      "page_count": null,
+      "reason": "SYNTH reason",
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "source_choice": "as_is",
+      "source_path": "notes/synth-notes.md",
+      "tlf": null,
+      "upload_refs": [
+        {
+          "file_id": "synth-id-1",
+          "filename": "synth-notes.md",
+          "kb": "SYNTH-KB",
+          "origin": "source_dir",
+          "source_choice": "as_is",
+          "status": "LOCAL_PDF"
+        }
+      ]
+    }
+  ],
+  "schema": "rescan_manifest",
+  "unmatched_tlf": [
+    "synth-never-matched.pdf"
+  ],
+  "unresolved": [
+    {
+      "file_id": "synth-id-9",
+      "filename": "synth-missing.pdf",
+      "kb": "SYNTH-KB",
+      "origin": "source_dir",
+      "reason": "source file not found",
+      "source_choice": "as_is",
+      "status": "LOCAL_PDF"
+    }
+  ],
+  "version": 1
+}

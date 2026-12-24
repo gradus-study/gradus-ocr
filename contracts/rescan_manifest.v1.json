@@ -1,0 +1,212 @@
+{
+  "$defs": {
+    "entry": {
+      "additionalProperties": true,
+      "anyOf": [
+        {
+          "required": [
+            "upload_refs"
+          ]
+        },
+        {
+          "required": [
+            "owui_refs"
+          ]
+        }
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "pdf_full_ocr",
+            "pdf_text_layer_first",
+            "markdown",
+            "text",
+            "skip"
+          ]
+        },
+        "origin": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owui_refs": {
+          "deprecated": true,
+          "description": "Pre-rename spelling of upload_refs: read-only compatibility.",
+          "items": {
+            "$ref": "#/$defs/ref"
+          },
+          "type": "array"
+        },
+        "page_count": {
+          "description": "null for kinds without a PDF page count (markdown, text, skip).",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "source_choice": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_path": {
+          "description": "Relative to the source root unless absolute (posix separators).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "tlf": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "upload_refs": {
+          "description": "Upload references of the file; the writer always sets this.",
+          "items": {
+            "$ref": "#/$defs/ref"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "sha256",
+        "source_path",
+        "kind",
+        "page_count"
+      ],
+      "type": "object"
+    },
+    "ref": {
+      "additionalProperties": true,
+      "properties": {
+        "file_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "filename": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kb": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ]
+        },
+        "origin": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_choice": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "unresolved": {
+      "additionalProperties": true,
+      "properties": {
+        "file_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "filename": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kb": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ]
+        },
+        "origin": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "source_choice": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "description": "Rescan inventory turned into unique-by-sha256 processing entries (rescan.manifest).",
+  "properties": {
+    "entries": {
+      "items": {
+        "$ref": "#/$defs/entry"
+      },
+      "type": "array"
+    },
+    "schema": {
+      "const": "rescan_manifest"
+    },
+    "unmatched_tlf": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "unresolved": {
+      "items": {
+        "$ref": "#/$defs/unresolved"
+      },
+      "type": "array"
+    },
+    "version": {
+      "const": 1
+    }
+  },
+  "required": [
+    "schema",
+    "version",
+    "entries"
+  ],
+  "title": "rescan_manifest v1",
+  "type": "object"
+}

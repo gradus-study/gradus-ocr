@@ -1,0 +1,15 @@
+{
+  "books": [
+    {
+      "page_count": 2,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "page_count": 1,
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ],
+  "estimate_usd": 0.171,
+  "job_id": "SYNTH-0123456789abcdef0123456789ab",
+  "worst_case_usd": 0.513
+}
